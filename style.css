@@ -1842,3 +1842,634 @@ img.omar-modal-image{
 
     font-size: 11px;
 }
+
+
+/* =========================================
+   GALERÍA DE RECUERDOS
+========================================= */
+
+.memory-gallery {
+
+    padding: 110px 8%;
+
+    background: #14342b;
+
+    color: white;
+
+    overflow: hidden;
+
+}
+
+.memory-gallery-header {
+
+    margin-bottom: 65px;
+
+}
+
+.memory-gallery-header h2 {
+
+    color: white;
+
+}
+
+.memory-gallery-header p {
+
+    color: #ddd;
+
+    margin-top: 18px;
+
+    font-size: 17px;
+
+}
+
+
+/* =========================================
+   FILAS DE ÁLBUMES
+========================================= */
+
+.gallery-row {
+
+    margin-bottom: 65px;
+
+}
+
+.gallery-row-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+
+}
+
+.gallery-row-header h3 {
+
+    color: #d4b483;
+
+    font-size: 25px;
+
+}
+
+
+/* =========================================
+   BOTONES DE NAVEGACIÓN
+========================================= */
+
+.gallery-controls {
+    display: flex;
+    gap: 12px;
+}
+
+.gallery-arrow {
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 50%;
+
+    background: transparent;
+    color: white;
+
+    font-size: 32px;
+    font-family: Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: all .3s ease;
+}
+
+/* Efecto al pasar el cursor */
+
+.gallery-arrow:hover {
+
+    background: #d4b483;
+    color: #14342b;
+
+    border-color: #d4b483;
+
+    transform: scale(1.08);
+}
+
+/* Accesibilidad al navegar con teclado */
+
+.gallery-arrow:focus-visible {
+
+    outline: 2px solid #d4b483;
+    outline-offset: 4px;
+}
+
+
+
+
+/* =========================================
+   CARRUSEL HORIZONTAL
+========================================= */
+
+.gallery-track {
+
+    display: flex;
+
+    gap: 25px;
+
+    overflow-x: auto;
+
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+
+    scroll-snap-type: x mandatory;
+
+    padding: 5px 3px 20px;
+
+    scrollbar-width: none;
+
+    cursor: grab;
+
+}
+
+.gallery-track::-webkit-scrollbar {
+
+    display: none;
+
+}
+
+
+/* =========================================
+   TARJETA DEL ÁLBUM
+========================================= */
+
+.gallery-album {
+
+    flex: 0 0 580px;
+
+    height: 310px;
+
+    scroll-snap-align: start;
+
+    background: #f5e6d3;
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+    border: 2px solid rgba(212,180,131,.4);
+
+    cursor: pointer;
+
+    transition: .35s ease;
+
+    color: #14342b;
+
+}
+
+.gallery-album:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 15px 35px rgba(0,0,0,.25);
+
+    border-color: #d4b483;
+
+}
+
+
+/* =========================================
+   TÍTULO DEL ÁLBUM
+========================================= */
+
+.gallery-album-title {
+
+    height: 48px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 5px 15px;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    text-align: center;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    background: #fff;
+
+}
+
+
+/* =========================================
+   COMPOSICIÓN FOTOGRÁFICA
+========================================= */
+
+.gallery-album-images {
+
+    height: calc(100% - 48px);
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr;
+
+    gap: 12px;
+
+    padding: 10px;
+
+}
+
+.gallery-main-photo {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 15px;
+
+}
+
+.gallery-side-photos {
+
+    display: grid;
+
+    grid-template-rows: 1fr 1fr;
+
+    gap: 10px;
+
+    min-height: 0;
+
+}
+
+.gallery-side-photos img {
+
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 0;
+
+    object-fit: cover;
+
+    border-radius: 13px;
+
+}
+
+
+/* =========================================
+   VISOR DE FOTOGRAFÍAS
+========================================= */
+
+.memory-lightbox {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 5000;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 25px;
+
+    background: rgba(0,0,0,.94);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: .3s ease;
+
+}
+
+.memory-lightbox.active {
+
+    opacity: 1;
+
+    visibility: visible;
+
+}
+
+.memory-lightbox-content {
+
+    position: relative;
+
+    width: min(1050px, 100%);
+
+    max-height: 95vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    padding: 30px;
+
+    color: white;
+
+}
+
+
+/* =========================================
+   ENCABEZADO DEL VISOR
+========================================= */
+
+.memory-lightbox-header {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+}
+
+.memory-lightbox-header span {
+
+    color: #d4b483;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+}
+
+.memory-lightbox-header h2 {
+
+    font-size: 30px;
+
+    margin-top: 8px;
+
+}
+
+
+/* =========================================
+   FOTOGRAFÍA PRINCIPAL
+========================================= */
+
+.memory-photo-viewer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    width: 100%;
+
+    height: 65vh;
+
+    min-height: 250px;
+
+}
+
+.memory-photo-viewer img {
+
+    max-width: 85%;
+
+    width: auto;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+
+}
+
+
+/* =========================================
+   FLECHAS DEL VISOR
+========================================= */
+
+.memory-photo-arrow {
+
+    flex-shrink: 0;
+
+    width: 48px;
+
+    height: 48px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.15);
+
+    color: white;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+.memory-photo-arrow:hover {
+
+    background: #d4b483;
+
+    color: #14342b;
+
+}
+
+
+/* =========================================
+   CONTADOR
+========================================= */
+
+.memory-photo-counter {
+
+    color: #d4b483;
+
+    margin-top: 15px;
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================
+   NAVEGACIÓN ENTRE ÁLBUMES
+========================================= */
+
+.memory-album-navigation {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    width: 100%;
+
+    margin-top: 25px;
+
+    gap: 20px;
+
+}
+
+.memory-album-navigation button {
+
+    background: transparent;
+
+    border: 1px solid rgba(255,255,255,.3);
+
+    border-radius: 30px;
+
+    padding: 12px 20px;
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: .3s;
+
+}
+
+.memory-album-navigation button:hover {
+
+    background: #7b102f;
+
+    border-color: #7b102f;
+
+}
+
+
+/* =========================================
+   BOTÓN CERRAR
+========================================= */
+
+.memory-close {
+
+    position: absolute;
+
+    top: 10px;
+
+    right: 15px;
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-size: 40px;
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width: 768px) {
+
+    .memory-gallery {
+
+        padding: 85px 6%;
+
+    }
+
+    .memory-gallery-header h2 {
+
+        font-size: 36px;
+
+    }
+
+    .gallery-row-header h3 {
+
+        font-size: 18px;
+
+    }
+
+    .gallery-album {
+
+        flex-basis: 85vw;
+
+        height: 250px;
+
+    }
+
+    .gallery-album-title {
+
+        font-size: 13px;
+
+    }
+
+    .memory-lightbox {
+
+        padding: 10px;
+
+    }
+
+    .memory-lightbox-content {
+
+        padding: 35px 5px 15px;
+
+    }
+
+    .memory-lightbox-header h2 {
+
+        font-size: 21px;
+
+    }
+
+    .memory-photo-viewer {
+
+        height: 55vh;
+
+        gap: 5px;
+
+    }
+
+    .memory-photo-viewer img {
+
+        max-width: calc(100% - 85px);
+
+    }
+
+    .memory-photo-arrow {
+
+        width: 35px;
+
+        height: 35px;
+
+        font-size: 15px;
+
+    }
+
+    .memory-album-navigation button {
+
+        padding: 10px;
+
+        font-size: 11px;
+
+    }
+
+}

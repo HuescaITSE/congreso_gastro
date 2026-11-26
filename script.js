@@ -616,3 +616,552 @@ scrollLinks.forEach(link => {
     });
 
 });
+
+
+/* =========================================
+   GALERÍA DE RECUERDOS
+========================================= */
+
+
+/* =========================================
+   1. CONFIGURACIÓN DE ÁLBUMES
+========================================= */
+
+/*
+   Cada objeto representa un álbum.
+
+   La primera fotografía se utiliza como imagen
+   principal de la tarjeta.
+
+   Las fotografías 2 y 3 aparecen a la derecha.
+
+   Las restantes se muestran en el visor.
+*/
+
+
+const galeriasActividades = [
+
+    {
+        id: 1,
+        titulo: "Taller de elaboracion de cochinita pibil",
+
+        fotos: [
+            "assets/fotos/Talleres/Taller de Elaboración de cochinita pibil/taller_pibil_1.jpg",
+            "assets/fotos/Talleres/Taller de Elaboración de cochinita pibil/taller_pibil_2.jpg",
+            "assets/fotos/Talleres/Taller de Elaboración de cochinita pibil/taller_pibil_3.jpg",
+            "assets/fotos/Talleres/Taller de Elaboración de cochinita pibil/taller_pibil_4.jpg",
+            "assets/fotos/Talleres/Taller de Elaboración de cochinita pibil/taller_pibil_5.jpg"
+        ]
+    },
+
+    {
+        id: 2,
+        titulo: "Concurso gastronómico",
+
+        fotos: [
+            "assets/fotos/Concurso gastronomico/foto_concurso_1.jpeg",
+            "assets/fotos/Concurso gastronomico/foto_concurso_2.jpeg",
+            "assets/fotos/Concurso gastronomico/foto_concurso_3.jpeg",
+            "assets/fotos/Concurso gastronomico/foto_concurso_4.jpeg",
+            "assets/fotos/Concurso gastronomico/foto_concurso_5.jpeg"
+        ]
+    },
+
+    {
+        id: 3,
+        titulo: "Cena de bienvenida",
+
+        fotos: [
+            "assets/fotos/Cena de Bienvenida/foto_1.jpg",
+            "assets/fotos/Cena de Bienvenida/foto_2.jpg",
+            "assets/fotos/Cena de Bienvenida/foto_3.jpg",
+            "assets/fotos/Cena de Bienvenida/foto_4.jpg",
+            "assets/fotos/Cena de Bienvenida/foto_5.jpg"
+        ]
+    },
+
+    {
+        id: 4,
+        titulo: "La jícama de maxcanu: símbolo de identidad y tradición del poniente de Yucatán",
+
+        fotos: [
+            "assets/fotos/Conferencias/Conferencia_La jicama de maxcanu/jicama_1.jpeg"
+        ]
+    }
+
+];
+
+
+const galeriasConferencias = [
+
+    {
+        id: 5,
+        titulo: "Turismo y desarrollo local: alojamiento, gastronomía y empleo en los territorios de México",
+
+        fotos: [
+            "assets/fotos/Conferencias/Conferencia_Turismo y desarrollo local/turismo_desarrollo_1.JPG",
+            "assets/fotos/Conferencias/Conferencia_Turismo y desarrollo local/turismo_desarrollo_2.JPG",
+            "assets/fotos/Conferencias/Conferencia_Turismo y desarrollo local/turismo_desarrollo_3.JPG",
+            "assets/fotos/Conferencias/Conferencia_Turismo y desarrollo local/turismo_desarrollo_4.JPG"
+        ]
+    },
+
+    {
+        id: 6,
+        titulo: "Gestión de destinos turísticos",
+
+        fotos: [
+            "assets/fotos/Conferencias/Conferencia_Gestion de destinos/gestion_destinos_1.jpeg",
+            "assets/fotos/Conferencias/Conferencia_Gestion de destinos/gestion_destinos_2.jpeg",
+            "assets/fotos/Conferencias/Conferencia_Gestion de destinos/gestion_destinos_3.jpeg"
+
+        
+        ]
+    },
+
+    {
+        id: 7,
+        titulo: "La jícama de maxcanu: símbolo de identidad y tradición del poniente de Yucatán",
+
+        fotos: [
+            "assets/fotos/Conferencias/Conferencia_La jicama de maxcanu/jicama_1.jpeg",
+            "assets/fotos/Conferencias/Conferencia_La jicama de maxcanu/jicama_2.jpeg",
+            "assets/fotos/Conferencias/Conferencia_La jicama de maxcanu/jicama_3.jpeg",
+            "assets/fotos/Conferencias/Conferencia_La jicama de maxcanu/jicama_4.jpeg",
+            "assets/fotos/Conferencias/Conferencia_La jicama de maxcanu/jicama_5.jpeg"
+        ]
+    }
+
+];
+
+
+/* =========================================
+   2. GENERAR TARJETAS
+========================================= */
+
+function generarAlbumes(lista, contenedorId) {
+
+    const contenedor =
+        document.getElementById(contenedorId);
+
+    if (!contenedor) return;
+
+    lista.forEach((album, index) => {
+
+        const tarjeta = document.createElement("article");
+
+        tarjeta.classList.add("gallery-album");
+
+        const fotoPrincipal = album.fotos[0];
+
+        const fotoSecundaria1 =
+            album.fotos[1] || fotoPrincipal;
+
+        const fotoSecundaria2 =
+            album.fotos[2] || fotoPrincipal;
+
+
+        tarjeta.innerHTML = `
+
+            <div class="gallery-album-title">
+                ${album.titulo}
+            </div>
+
+            <div class="gallery-album-images">
+
+                <img
+                    class="gallery-main-photo"
+                    src="${fotoPrincipal}"
+                    alt="${album.titulo}"
+                    loading="lazy"
+                >
+
+                <div class="gallery-side-photos">
+
+                    <img
+                        src="${fotoSecundaria1}"
+                        alt="${album.titulo}"
+                        loading="lazy"
+                    >
+
+                    <img
+                        src="${fotoSecundaria2}"
+                        alt="${album.titulo}"
+                        loading="lazy"
+                    >
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        tarjeta.addEventListener("click", () => {
+
+            abrirAlbum(lista, index);
+
+        });
+
+
+        contenedor.appendChild(tarjeta);
+
+    });
+
+}
+
+
+/* =========================================
+   3. INICIALIZAR LAS DOS FILAS
+========================================= */
+
+generarAlbumes(
+    galeriasActividades,
+    "activitiesTrack"
+);
+
+generarAlbumes(
+    galeriasConferencias,
+    "conferencesTrack"
+);
+
+
+/* =========================================
+   4. FLECHAS DE LOS CARRUSELES
+========================================= */
+
+const galleryArrows =
+    document.querySelectorAll(".gallery-arrow");
+
+
+galleryArrows.forEach(boton => {
+
+    boton.addEventListener("click", () => {
+
+        const targetId = boton.dataset.target;
+
+        const direction =
+            Number(boton.dataset.direction);
+
+        const track =
+            document.getElementById(targetId);
+
+        if (!track) return;
+
+
+        const tarjeta =
+            track.querySelector(".gallery-album");
+
+        if (!tarjeta) return;
+
+
+        const distancia =
+            tarjeta.offsetWidth + 25;
+
+
+        track.scrollBy({
+
+            left: distancia * direction,
+
+            behavior: "smooth"
+
+        });
+
+    });
+
+});
+
+
+/* =========================================
+   5. ELEMENTOS DEL VISOR
+========================================= */
+
+const memoryLightbox =
+    document.getElementById("memoryLightbox");
+
+const memoryClose =
+    document.getElementById("memoryClose");
+
+const memoryMainImage =
+    document.getElementById("memoryMainImage");
+
+const memoryAlbumTitle =
+    document.getElementById("memoryAlbumTitle");
+
+const memoryPhotoCounter =
+    document.getElementById("memoryPhotoCounter");
+
+
+const memoryPhotoPrev =
+    document.getElementById("memoryPhotoPrev");
+
+const memoryPhotoNext =
+    document.getElementById("memoryPhotoNext");
+
+const memoryAlbumPrev =
+    document.getElementById("memoryAlbumPrev");
+
+const memoryAlbumNext =
+    document.getElementById("memoryAlbumNext");
+
+
+/* =========================================
+   6. VARIABLES DE NAVEGACIÓN
+========================================= */
+
+let listaActual = [];
+
+let indiceAlbumActual = 0;
+
+let indiceFotoActual = 0;
+
+
+/* =========================================
+   7. ABRIR UN ÁLBUM
+========================================= */
+
+function abrirAlbum(lista, indice) {
+
+    listaActual = lista;
+
+    indiceAlbumActual = indice;
+
+    indiceFotoActual = 0;
+
+
+    mostrarAlbumActual();
+
+    memoryLightbox.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+/* =========================================
+   8. MOSTRAR FOTOGRAFÍA ACTUAL
+========================================= */
+
+function mostrarFotografia() {
+
+    const album =
+        listaActual[indiceAlbumActual];
+
+    const foto =
+        album.fotos[indiceFotoActual];
+
+
+    memoryMainImage.src = foto;
+
+    memoryMainImage.alt =
+        `${album.titulo} - Fotografía ${indiceFotoActual + 1}`;
+
+
+    memoryPhotoCounter.textContent =
+
+        `${indiceFotoActual + 1} / ${album.fotos.length}`;
+
+}
+
+
+/* =========================================
+   9. MOSTRAR ÁLBUM ACTUAL
+========================================= */
+
+function mostrarAlbumActual() {
+
+    const album =
+        listaActual[indiceAlbumActual];
+
+
+    memoryAlbumTitle.textContent =
+        album.titulo;
+
+
+    indiceFotoActual = 0;
+
+
+    mostrarFotografia();
+
+}
+
+
+/* =========================================
+   10. SIGUIENTE FOTOGRAFÍA
+========================================= */
+
+function siguienteFotografia() {
+
+    const album =
+        listaActual[indiceAlbumActual];
+
+
+    indiceFotoActual++;
+
+
+    if (indiceFotoActual >= album.fotos.length) {
+
+        indiceFotoActual = 0;
+
+    }
+
+
+    mostrarFotografia();
+
+}
+
+
+/* =========================================
+   11. FOTOGRAFÍA ANTERIOR
+========================================= */
+
+function anteriorFotografia() {
+
+    const album =
+        listaActual[indiceAlbumActual];
+
+
+    indiceFotoActual--;
+
+
+    if (indiceFotoActual < 0) {
+
+        indiceFotoActual = album.fotos.length - 1;
+
+    }
+
+
+    mostrarFotografia();
+
+}
+
+
+/* =========================================
+   12. SIGUIENTE ÁLBUM
+========================================= */
+
+function siguienteAlbum() {
+
+    indiceAlbumActual++;
+
+
+    if (indiceAlbumActual >= listaActual.length) {
+
+        indiceAlbumActual = 0;
+
+    }
+
+
+    mostrarAlbumActual();
+
+}
+
+
+/* =========================================
+   13. ÁLBUM ANTERIOR
+========================================= */
+
+function anteriorAlbum() {
+
+    indiceAlbumActual--;
+
+
+    if (indiceAlbumActual < 0) {
+
+        indiceAlbumActual = listaActual.length - 1;
+
+    }
+
+
+    mostrarAlbumActual();
+
+}
+
+
+/* =========================================
+   14. CONECTAR BOTONES
+========================================= */
+
+memoryPhotoNext.addEventListener(
+    "click",
+    siguienteFotografia
+);
+
+memoryPhotoPrev.addEventListener(
+    "click",
+    anteriorFotografia
+);
+
+memoryAlbumNext.addEventListener(
+    "click",
+    siguienteAlbum
+);
+
+memoryAlbumPrev.addEventListener(
+    "click",
+    anteriorAlbum
+);
+
+
+/* =========================================
+   15. CERRAR VISOR
+========================================= */
+
+function cerrarMemoryLightbox() {
+
+    memoryLightbox.classList.remove("active");
+
+    document.body.style.overflow = "";
+
+    memoryMainImage.src = "";
+
+}
+
+
+memoryClose.addEventListener(
+    "click",
+    cerrarMemoryLightbox
+);
+
+
+memoryLightbox.addEventListener("click", event => {
+
+    if (event.target === memoryLightbox) {
+
+        cerrarMemoryLightbox();
+
+    }
+
+});
+
+
+/* =========================================
+   16. CONTROLES DE TECLADO
+========================================= */
+
+document.addEventListener("keydown", event => {
+
+    if (!memoryLightbox.classList.contains("active")) {
+        return;
+    }
+
+
+    if (event.key === "Escape") {
+
+        cerrarMemoryLightbox();
+
+    }
+
+    if (event.key === "ArrowRight") {
+
+        siguienteFotografia();
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        anteriorFotografia();
+
+    }
+
+});

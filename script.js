@@ -643,17 +643,16 @@ const galeriasActividades = [
 
     {
         id: 1,
-        titulo: "Taller de elaboracion de cochinita pibil",
+        titulo: "Cena de bienvenida",
 
         fotos: [
-            "assets/fotos/Talleres/Taller de Elaboración de cochinita pibil/taller_pibil_1.jpg",
-            "assets/fotos/Talleres/Taller de Elaboración de cochinita pibil/taller_pibil_2.jpg",
-            "assets/fotos/Talleres/Taller de Elaboración de cochinita pibil/taller_pibil_3.jpg",
-            "assets/fotos/Talleres/Taller de Elaboración de cochinita pibil/taller_pibil_4.jpg",
-            "assets/fotos/Talleres/Taller de Elaboración de cochinita pibil/taller_pibil_5.jpg"
+            "assets/fotos/Cena de Bienvenida/foto_1.jpg",
+            "assets/fotos/Cena de Bienvenida/foto_2.jpg",
+            "assets/fotos/Cena de Bienvenida/foto_3.jpg",
+            "assets/fotos/Cena de Bienvenida/foto_4.jpg",
+            "assets/fotos/Cena de Bienvenida/foto_5.jpg"
         ]
     },
-
     {
         id: 2,
         titulo: "Concurso gastronómico",
@@ -666,36 +665,98 @@ const galeriasActividades = [
             "assets/fotos/Concurso gastronomico/foto_concurso_5.jpeg"
         ]
     },
-
     {
         id: 3,
-        titulo: "Cena de bienvenida",
+        titulo: "Taller de elaboracion de cochinita pibil",
 
         fotos: [
-            "assets/fotos/Cena de Bienvenida/foto_1.jpg",
-            "assets/fotos/Cena de Bienvenida/foto_2.jpg",
-            "assets/fotos/Cena de Bienvenida/foto_3.jpg",
-            "assets/fotos/Cena de Bienvenida/foto_4.jpg",
-            "assets/fotos/Cena de Bienvenida/foto_5.jpg"
+            "assets/fotos/Talleres/Taller de Elaboración de cochinita pibil/taller_pibil_1.jpg",
+            "assets/fotos/Talleres/Taller de Elaboración de cochinita pibil/taller_pibil_2.jpg",
+            "assets/fotos/Talleres/Taller de Elaboración de cochinita pibil/taller_pibil_3.jpg",
+            "assets/fotos/Talleres/Taller de Elaboración de cochinita pibil/taller_pibil_4.jpg",
+            "assets/fotos/Talleres/Taller de Elaboración de cochinita pibil/taller_pibil_5.jpg"
         ]
     },
-
     {
         id: 4,
-        titulo: "La jícama de maxcanu: símbolo de identidad y tradición del poniente de Yucatán",
+        titulo: "Taller de elaboracion de Alfareria", 
 
         fotos: [
-            "assets/fotos/Conferencias/Conferencia_La jicama de maxcanu/jicama_1.jpeg"
+            "assets/fotos/Talleres/Taller de alfareria/taller_alfa_1.jpeg",
+            "assets/fotos/Talleres/Taller de alfareria/taller_alfa_2.jpeg",
+            "assets/fotos/Talleres/Taller de alfareria/taller_alfa_3.jpeg",
+            "assets/fotos/Talleres/Taller de alfareria/taller_alfa_4.jpeg",
+            "assets/fotos/Talleres/Taller de alfareria/taller_alfa_5.jpeg"
         ]
-    }
+    },
+    {
+        id: 5,
+        titulo: "Taller de Diversificacion de productos de la colmena", 
+
+        fotos: [
+            "assets/fotos/Talleres/Taller de Diversificacion de productos colmena/taller_colmena_1.jpg",
+            "assets/fotos/Talleres/Taller de Diversificacion de productos colmena/taller_colmena_2.jpg",
+            "assets/fotos/Talleres/Taller de Diversificacion de productos colmena/taller_colmena_3.jpeg",
+            "assets/fotos/Talleres/Taller de Diversificacion de productos colmena/taller_colmena_4.jpeg",
+            "assets/fotos/Talleres/Taller de Diversificacion de productos colmena/taller_colmena_5.jpeg",
+        ]
+    },
+    {
+        id: 6,
+        titulo: "Taller de dulces Campechanos", 
+
+        fotos: [
+            "assets/fotos/Talleres/Taller de Dulces campechanos/taller_dc_1.jpg",
+
+        ]
+    },
+    {
+        id: 7,
+        titulo: "Taller de elaboracion de quesos",  
+
+        fotos: [
+            
+            "assets/fotos/Talleres/Taller de Elaboracion de Quesos/taller_eq_1.jpeg",
+            "assets/fotos/Talleres/Taller de Elaboracion de Quesos/taller_eq_2.jpeg",
+            "assets/fotos/Talleres/Taller de Elaboracion de Quesos/taller_eq_3.jpeg",
+            "assets/fotos/Talleres/Taller de Elaboracion de Quesos/taller_eq_4.jpeg",
+            "assets/fotos/Talleres/Taller de Elaboracion de Quesos/taller_eq_5.jpeg",
+            "assets/fotos/Talleres/Taller de Elaboracion de Quesos/taller_eq_6.jpeg"
+        ]
+    },
+    {
+        id: 8,
+        titulo: "Taller de La cosmovision de la muerte entre los mayas de ayer y hoy",  
+
+        fotos: [
+            "assets/fotos/Talleres/Taller de La cosmovision de la muerte entre los mayas de ayer y hoy/taller_maya_1.jpeg",
+            "assets/fotos/Talleres/Taller de La cosmovision de la muerte entre los mayas de ayer y hoy/taller_maya_2.jpeg",
+            "assets/fotos/Talleres/Taller de La cosmovision de la muerte entre los mayas de ayer y hoy/taller_maya_3.jpeg",
+            "assets/fotos/Talleres/Taller de La cosmovision de la muerte entre los mayas de ayer y hoy/taller_maya_4.jpeg",
+            "assets/fotos/Talleres/Taller de La cosmovision de la muerte entre los mayas de ayer y hoy/taller_maya_5.jpeg",
+            "assets/fotos/Talleres/Taller de La cosmovision de la muerte entre los mayas de ayer y hoy/taller_maya_6.jpeg",
+            "assets/fotos/Talleres/Taller de La cosmovision de la muerte entre los mayas de ayer y hoy/taller_maya_7.jpeg"
+        ]
+    },
 
 ];
 
 
 const galeriasConferencias = [
 
+    
+
     {
-        id: 5,
+        id: 9,
+        titulo: "La jícama de maxcanu: símbolo de identidad y tradición del poniente de Yucatán",
+
+        fotos: [
+            "assets/fotos/Conferencias/Conferencia_La jicama de maxcanu/jicama_1.jpeg"
+        ]
+    },
+
+    {
+        id: 10,
         titulo: "Turismo y desarrollo local: alojamiento, gastronomía y empleo en los territorios de México",
 
         fotos: [
@@ -707,7 +768,7 @@ const galeriasConferencias = [
     },
 
     {
-        id: 6,
+        id: 11,
         titulo: "Gestión de destinos turísticos",
 
         fotos: [
@@ -720,7 +781,7 @@ const galeriasConferencias = [
     },
 
     {
-        id: 7,
+        id: 12,
         titulo: "La jícama de maxcanu: símbolo de identidad y tradición del poniente de Yucatán",
 
         fotos: [
